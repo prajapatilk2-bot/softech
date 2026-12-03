@@ -9,6 +9,7 @@ export const metadata = { title: "Edit Page" };
 export default async function EditPagePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (supabase.from("pages") as any)
     .select("*")
     .eq("id", id)
