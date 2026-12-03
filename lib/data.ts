@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createPublicClient, isSupabaseConfigured } from "@/lib/supabase/public";
 import { DEFAULT_SETTINGS, PREVIEW_PRODUCTS, PREVIEW_SERVICES } from "@/lib/defaults";
-import type { BlogPost, HeroSlide, Page, Product, Service, SiteSettings, SocialLink } from "@/types/database";
+import type { BlogPost, Faq, HeroSlide, Page, Product, Service, SiteSettings, SocialLink, TeamMember, Testimonial } from "@/types/database";
 
 /** Merge DB row over defaults so null columns never blank out critical copy. */
 function withDefaults(row: SiteSettings): SiteSettings {
@@ -95,4 +95,37 @@ export const getPublishedBlogPosts = cache(async (): Promise<Pick<BlogPost, "id"
     .order("published_at", { ascending: false });
   if (error) console.error("[data] blog_posts:", error.message);
   return data ?? [];
+});
+
+export const getActiveTestimonials = cache(async (): Promise<Testimonial[]> => {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await (createPublicClient().from("testimonials") as any)
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) console.error("[data] testimonials:", error.message);
+  return (data as Testimonial[]) ?? [];
+});
+
+export const getActiveTeamMembers = cache(async (): Promise<TeamMember[]> => {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await (createPublicClient().from("team_members") as any)
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) console.error("[data] team_members:", error.message);
+  return (data as TeamMember[]) ?? [];
+});
+
+export const getActiveFaqs = cache(async (): Promise<Faq[]> => {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await (createPublicClient().from("faqs") as any)
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) console.error("[data] faqs:", error.message);
+  return (data as Faq[]) ?? [];
 });

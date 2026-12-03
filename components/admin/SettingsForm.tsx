@@ -15,6 +15,10 @@ import { ImageUpload } from "./ImageUpload";
 const KEYS = [
   "company_name", "tagline", "logo_url", "favicon_url",
   "about_heading", "about_description",
+  "stat_1_value", "stat_1_label",
+  "stat_2_value", "stat_2_label",
+  "stat_3_value", "stat_3_label",
+  "stat_4_value", "stat_4_label",
   "phone", "email", "whatsapp", "address",
 ] as const;
 type Key = (typeof KEYS)[number];
@@ -73,6 +77,21 @@ export function SettingsForm({ initial }: { initial: SiteSettings | null }) {
           <FormField label="Description" htmlFor="about_description">
             <Textarea id="about_description" rows={6} value={v.about_description} onChange={set("about_description")} />
           </FormField>
+          <div>
+            <p className="mb-3 text-sm font-medium">Stats (shown below the description)</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {([1, 2, 3, 4] as const).map((n) => (
+                <div key={n} className="glass flex gap-3 rounded-xl p-3">
+                  <FormField label="Value" htmlFor={`stat_${n}_value`} className="flex-1">
+                    <Input id={`stat_${n}_value`} value={(v as Record<string, string>)[`stat_${n}_value`]} onChange={set(`stat_${n}_value` as Key)} placeholder="10+" />
+                  </FormField>
+                  <FormField label="Label" htmlFor={`stat_${n}_label`} className="flex-1">
+                    <Input id={`stat_${n}_label`} value={(v as Record<string, string>)[`stat_${n}_label`]} onChange={set(`stat_${n}_label` as Key)} placeholder="Years" />
+                  </FormField>
+                </div>
+              ))}
+            </div>
+          </div>
         </CardContent>
       </Card>
 

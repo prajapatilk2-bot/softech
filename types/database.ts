@@ -35,6 +35,14 @@ export type SiteSettingsRow = {
   gtm_id: string | null;
   meta_pixel_id: string | null;
   cookie_consent_enabled: boolean | null;
+  stat_1_value: string | null;
+  stat_1_label: string | null;
+  stat_2_value: string | null;
+  stat_2_label: string | null;
+  stat_3_value: string | null;
+  stat_3_label: string | null;
+  stat_4_value: string | null;
+  stat_4_label: string | null;
   created_at: string | null;
   updated_at: string | null;
 };
@@ -126,6 +134,24 @@ export type Database = {
         Update: Partial<BlogPostRow>;
         Relationships: [];
       };
+      testimonials: {
+        Row: TestimonialRow;
+        Insert: Omit<TestimonialRow, "id" | "created_at"> & Partial<Pick<TestimonialRow, "id" | "created_at">>;
+        Update: Partial<TestimonialRow>;
+        Relationships: [];
+      };
+      team_members: {
+        Row: TeamMemberRow;
+        Insert: Omit<TeamMemberRow, "id" | "created_at"> & Partial<Pick<TeamMemberRow, "id" | "created_at">>;
+        Update: Partial<TeamMemberRow>;
+        Relationships: [];
+      };
+      faqs: {
+        Row: FaqRow;
+        Insert: Omit<FaqRow, "id" | "created_at"> & Partial<Pick<FaqRow, "id" | "created_at">>;
+        Update: Partial<FaqRow>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
@@ -203,3 +229,43 @@ export type BlogPostRow = {
 
 export type Page = PageRow;
 export type BlogPost = BlogPostRow;
+
+export type TestimonialRow = {
+  id: string;
+  name: string;
+  role: string | null;
+  company: string | null;
+  avatar_url: string | null;
+  content: string;
+  rating: number;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+};
+
+export type TeamMemberRow = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string | null;
+  avatar_url: string | null;
+  linkedin_url: string | null;
+  twitter_url: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+};
+
+export type FaqRow = {
+  id: string;
+  question: string;
+  answer: string;
+  category: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+};
+
+export type Testimonial = TestimonialRow;
+export type TeamMember = TeamMemberRow;
+export type Faq = FaqRow;

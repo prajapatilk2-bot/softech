@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, BookOpen, ExternalLink, FileText, GalleryHorizontal, Image as ImageIcon, Inbox, LayoutDashboard, Link2, Package, Search, Settings, Wrench } from "lucide-react";
+import { BarChart3, BookOpen, ExternalLink, FileText, GalleryHorizontal, HelpCircle, Image as ImageIcon, Inbox, LayoutDashboard, Link2, MessageSquareQuote, Package, Search, Settings, Users, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -15,6 +15,9 @@ const ITEMS = [
   { href: "/admin/social-links", label: "Social Links", icon: Link2 },
   { href: "/admin/seo", label: "SEO", icon: Search },
   { href: "/admin/tracking", label: "Tracking", icon: BarChart3 },
+  { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { href: "/admin/team", label: "Team", icon: Users },
+  { href: "/admin/faq", label: "FAQ", icon: HelpCircle },
   { href: "/admin/pages", label: "Pages", icon: FileText },
   { href: "/admin/blog", label: "Blog", icon: BookOpen },
   { href: "/admin/media", label: "Media", icon: ImageIcon },

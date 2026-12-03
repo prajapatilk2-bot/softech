@@ -1,12 +1,6 @@
 import type { SiteSettings } from "@/types/database";
 import { Reveal } from "@/components/motion/Reveal";
 
-const STATS = [
-  { value: "10+", label: "Years" },
-  { value: "50+", label: "Projects" },
-  { value: "99%", label: "Satisfaction" },
-  { value: "24/7", label: "Support" },
-];
 
 function CodeCard() {
   return (
@@ -37,6 +31,13 @@ function CodeCard() {
 }
 
 export function About({ s }: { s: SiteSettings }) {
+  const stats = [
+    { value: s.stat_1_value ?? "10+", label: s.stat_1_label ?? "Years" },
+    { value: s.stat_2_value ?? "50+", label: s.stat_2_label ?? "Projects" },
+    { value: s.stat_3_value ?? "99%", label: s.stat_3_label ?? "Satisfaction" },
+    { value: s.stat_4_value ?? "24/7", label: s.stat_4_label ?? "Support" },
+  ];
+
   return (
     <section id="about" className="relative py-20 sm:py-28">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-primary/[0.06] to-transparent" aria-hidden />
@@ -50,7 +51,7 @@ export function About({ s }: { s: SiteSettings }) {
             <h2 className="text-fluid-h2 font-bold tracking-tight">{s.about_heading}</h2>
             <p className="mt-5 whitespace-pre-line leading-relaxed text-muted text-fluid-lead">{s.about_description}</p>
             <dl className="mt-9 grid grid-cols-2 gap-3 sm:gap-4">
-              {STATS.map((st) => (
+              {stats.map((st) => (
                 <div key={st.label} className="glass rounded-2xl p-4 sm:p-5">
                   <dt className="sr-only">{st.label}</dt>
                   <dd className="text-gradient text-3xl font-bold tracking-tight sm:text-4xl">{st.value}</dd>
