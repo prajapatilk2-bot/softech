@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, ExternalLink, Image as ImageIcon, Inbox, LayoutDashboard, Package, Search, Settings, Wrench } from "lucide-react";
+import { BarChart3, ExternalLink, GalleryHorizontal, Image as ImageIcon, Inbox, LayoutDashboard, Link2, Package, Search, Settings, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/hero-slides", label: "Hero Slides", icon: GalleryHorizontal },
   { href: "/admin/services", label: "Services", icon: Wrench },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, badge: true },
+  { href: "/admin/social-links", label: "Social Links", icon: Link2 },
   { href: "/admin/seo", label: "SEO", icon: Search },
   { href: "/admin/tracking", label: "Tracking", icon: BarChart3 },
   { href: "/admin/media", label: "Media", icon: ImageIcon },

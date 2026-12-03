@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { createPublicClient, isSupabaseConfigured } from "@/lib/supabase/public";
 import { DEFAULT_SETTINGS, PREVIEW_PRODUCTS, PREVIEW_SERVICES } from "@/lib/defaults";
-import type { Product, Service, SiteSettings } from "@/types/database";
+import type { HeroSlide, Product, Service, SiteSettings, SocialLink } from "@/types/database";
 
 /** Merge DB row over defaults so null columns never blank out critical copy. */
 function withDefaults(row: SiteSettings): SiteSettings {
@@ -50,4 +50,28 @@ export const getActiveProducts = cache(async (): Promise<Product[]> => {
     .order("created_at", { ascending: true });
   if (error) console.error("[data] products:", error.message);
   return data ?? [];
+});
+
+export const getActiveHeroSlides = cache(async (): Promise<HeroSlide[]> => {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await createPublicClient()
+    .from("hero_slides")
+    .select("*")
+    .eq("active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) console.error("[data] hero_slides:", error.message);
+  return (data as HeroSlide[]) ?? [];
+});
+
+export const getActiveSocialLinks = cache(async (): Promise<SocialLink[]> => {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await createPublicClient()
+    .from("social_links")
+    .select("*")
+    .eq("active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) console.error("[data] social_links:", error.message);
+  return (data as SocialLink[]) ?? [];
 });

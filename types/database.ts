@@ -102,6 +102,18 @@ export type Database = {
         Update: Partial<EnquiryRow>;
         Relationships: [];
       };
+      hero_slides: {
+        Row: HeroSlideRow;
+        Insert: Omit<HeroSlideRow, "id" | "created_at" | "updated_at"> & Partial<Pick<HeroSlideRow, "id" | "created_at" | "updated_at">>;
+        Update: Partial<HeroSlideRow>;
+        Relationships: [];
+      };
+      social_links: {
+        Row: SocialLinkRow;
+        Insert: Omit<SocialLinkRow, "id" | "created_at"> & Partial<Pick<SocialLinkRow, "id" | "created_at">>;
+        Update: Partial<SocialLinkRow>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
@@ -114,3 +126,30 @@ export type SiteSettings = SiteSettingsRow;
 export type Service = ServiceRow;
 export type Product = ProductRow;
 export type Enquiry = EnquiryRow;
+
+export type HeroSlideRow = {
+  id: string;
+  heading: string | null;
+  subheading: string | null;
+  image_url: string | null;
+  cta_primary_text: string | null;
+  cta_primary_url: string | null;
+  cta_secondary_text: string | null;
+  cta_secondary_url: string | null;
+  sort_order: number;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type SocialLinkRow = {
+  id: string;
+  label: string;
+  url: string;
+  sort_order: number;
+  active: boolean;
+  created_at: string;
+};
+
+export type HeroSlide = HeroSlideRow;
+export type SocialLink = SocialLinkRow;
