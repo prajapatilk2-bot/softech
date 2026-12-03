@@ -1,0 +1,116 @@
+/**
+ * Typed Supabase schema. Mirrors supabase/migrations/001_initial_schema.sql.
+ * (Same shape as `supabase gen types typescript` output.)
+ */
+export type EnquiryStatus = "new" | "read" | "replied" | "archived";
+
+export type SiteSettingsRow = {
+  id: string;
+  company_name: string | null;
+  tagline: string | null;
+  logo_url: string | null;
+  favicon_url: string | null;
+  hero_heading: string | null;
+  hero_subheading: string | null;
+  hero_cta_primary_text: string | null;
+  hero_cta_primary_url: string | null;
+  hero_cta_secondary_text: string | null;
+  hero_cta_secondary_url: string | null;
+  hero_image_url: string | null;
+  about_heading: string | null;
+  about_description: string | null;
+  phone: string | null;
+  email: string | null;
+  whatsapp: string | null;
+  address: string | null;
+  linkedin_url: string | null;
+  twitter_url: string | null;
+  github_url: string | null;
+  instagram_url: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  canonical_url: string | null;
+  og_image_url: string | null;
+  ga4_id: string | null;
+  gtm_id: string | null;
+  meta_pixel_id: string | null;
+  cookie_consent_enabled: boolean | null;
+  created_at: string | null;
+  updated_at: string | null;
+};
+
+export type ServiceRow = {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  sort_order: number | null;
+  is_active: boolean | null;
+  created_at: string | null;
+};
+
+export type ProductRow = {
+  id: string;
+  name: string;
+  description: string;
+  image_url: string | null;
+  badge: string | null;
+  price: string | null;
+  demo_url: string | null;
+  buy_url: string | null;
+  tech_stack: string[] | null;
+  sort_order: number | null;
+  is_active: boolean | null;
+  created_at: string | null;
+};
+
+export type EnquiryRow = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string | null;
+  message: string;
+  status: EnquiryStatus | null;
+  created_at: string | null;
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      site_settings: {
+        Row: SiteSettingsRow;
+        Insert: Partial<SiteSettingsRow>;
+        Update: Partial<SiteSettingsRow>;
+        Relationships: [];
+      };
+      services: {
+        Row: ServiceRow;
+        Insert: Omit<ServiceRow, "id" | "created_at"> & Partial<Pick<ServiceRow, "id" | "created_at">>;
+        Update: Partial<ServiceRow>;
+        Relationships: [];
+      };
+      products: {
+        Row: ProductRow;
+        Insert: Omit<ProductRow, "id" | "created_at"> & Partial<Pick<ProductRow, "id" | "created_at">>;
+        Update: Partial<ProductRow>;
+        Relationships: [];
+      };
+      enquiries: {
+        Row: EnquiryRow;
+        Insert: Pick<EnquiryRow, "name" | "email" | "message"> & Partial<EnquiryRow>;
+        Update: Partial<EnquiryRow>;
+        Relationships: [];
+      };
+    };
+    Views: { [_ in never]: never };
+    Functions: { [_ in never]: never };
+    Enums: { [_ in never]: never };
+    CompositeTypes: { [_ in never]: never };
+  };
+};
+
+export type SiteSettings = SiteSettingsRow;
+export type Service = ServiceRow;
+export type Product = ProductRow;
+export type Enquiry = EnquiryRow;
