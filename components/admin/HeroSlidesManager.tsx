@@ -123,7 +123,6 @@ export function HeroSlidesManager({ initial }: { initial: HeroSlide[] }) {
     setSaving(true);
     const { data: row, error } = await supabase
       .from("hero_slides")
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .insert({ ...nullify(data), sort_order: slides.length, active: true } as any)
       .select()
       .single();
@@ -137,7 +136,6 @@ export function HeroSlidesManager({ initial }: { initial: HeroSlide[] }) {
 
   async function update(id: string, data: SlideFormData) {
     setSaving(true);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: row, error } = await supabase.from("hero_slides").update(nullify(data) as any).eq("id", id).select().single();
     setSaving(false);
     if (error || !row) return void toast.error(error?.message ?? "Could not update slide");

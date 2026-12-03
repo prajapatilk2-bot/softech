@@ -79,7 +79,6 @@ export const getActiveSocialLinks = cache(async (): Promise<SocialLink[]> => {
 export const getNavPages = cache(async (): Promise<Page[]> => {
   if (!isSupabaseConfigured) return [];
   const client = createPublicClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (client.from("pages") as any)
     .select("id,title,slug,show_in_header,show_in_footer,header_order,footer_order")
     .eq("published", true);
@@ -90,7 +89,6 @@ export const getNavPages = cache(async (): Promise<Page[]> => {
 export const getPublishedBlogPosts = cache(async (): Promise<Pick<BlogPost, "id" | "title" | "slug" | "excerpt" | "cover_image_url" | "author" | "tags" | "published_at" | "created_at">[]> => {
   if (!isSupabaseConfigured) return [];
   const client = createPublicClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (client.from("blog_posts") as any)
     .select("id,title,slug,excerpt,cover_image_url,author,tags,published_at,created_at")
     .eq("published", true)

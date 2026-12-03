@@ -9,7 +9,6 @@ export const metadata = { title: "Blog" };
 
 export default async function BlogAdminPage() {
   const supabase = await createClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: postsData } = await (supabase.from("blog_posts") as any)
     .select("*")
     .order("created_at", { ascending: false });

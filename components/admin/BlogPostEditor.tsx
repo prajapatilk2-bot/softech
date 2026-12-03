@@ -97,10 +97,8 @@ export function BlogPostEditor({ post }: { post: BlogPost | null }) {
     };
     let error;
     if (isNew) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ({ error } = await (supabase.from("blog_posts") as any).insert(payload));
     } else {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ({ error } = await (supabase.from("blog_posts") as any).update({ ...payload, updated_at: new Date().toISOString() }).eq("id", post!.id));
     }
     setSaving(false);

@@ -9,7 +9,6 @@ export const metadata = { title: "Pages" };
 
 export default async function PagesPage() {
   const supabase = await createClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: pagesData } = await (supabase.from("pages") as any)
     .select("*")
     .order("footer_order");

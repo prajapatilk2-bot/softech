@@ -8,7 +8,6 @@ export const revalidate = 60;
 
 async function getPage(slug: string): Promise<Page | null> {
   const supabase = createPublicClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (supabase.from("pages") as any)
     .select("*")
     .eq("slug", slug)

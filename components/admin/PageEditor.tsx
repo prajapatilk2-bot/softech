@@ -97,10 +97,8 @@ export function PageEditor({ page }: { page: Page | null }) {
     };
     let error;
     if (isNew) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ({ error } = await (supabase.from("pages") as any).insert(payload));
     } else {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ({ error } = await (supabase.from("pages") as any).update({ ...payload, updated_at: new Date().toISOString() }).eq("id", page!.id));
     }
     setSaving(false);

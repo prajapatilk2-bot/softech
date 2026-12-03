@@ -9,7 +9,6 @@ export const metadata = { title: "Edit Post" };
 export default async function EditBlogPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (supabase.from("blog_posts") as any)
     .select("*")
     .eq("id", id)

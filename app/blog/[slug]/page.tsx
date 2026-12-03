@@ -10,7 +10,6 @@ export const revalidate = 60;
 
 async function getPost(slug: string): Promise<BlogPost | null> {
   const supabase = createPublicClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (supabase.from("blog_posts") as any)
     .select("*")
     .eq("slug", slug)

@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: "Blog" };
 
 export default async function BlogListPage() {
   const supabase = createPublicClient();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: postsRaw } = await (supabase.from("blog_posts") as any)
     .select("id,title,slug,excerpt,cover_image_url,author,tags,published_at,created_at")
     .eq("published", true)
