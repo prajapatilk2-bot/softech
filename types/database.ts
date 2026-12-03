@@ -114,6 +114,18 @@ export type Database = {
         Update: Partial<SocialLinkRow>;
         Relationships: [];
       };
+      pages: {
+        Row: PageRow;
+        Insert: Omit<PageRow, "id" | "created_at" | "updated_at"> & Partial<Pick<PageRow, "id" | "created_at" | "updated_at">>;
+        Update: Partial<PageRow>;
+        Relationships: [];
+      };
+      blog_posts: {
+        Row: BlogPostRow;
+        Insert: Omit<BlogPostRow, "id" | "created_at" | "updated_at"> & Partial<Pick<BlogPostRow, "id" | "created_at" | "updated_at">>;
+        Update: Partial<BlogPostRow>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
@@ -153,3 +165,41 @@ export type SocialLinkRow = {
 
 export type HeroSlide = HeroSlideRow;
 export type SocialLink = SocialLinkRow;
+
+export type PageRow = {
+  id: string;
+  title: string;
+  slug: string;
+  content: string | null;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  show_in_header: boolean;
+  show_in_footer: boolean;
+  header_order: number;
+  footer_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BlogPostRow = {
+  id: string;
+  title: string;
+  slug: string;
+  content: string | null;
+  excerpt: string | null;
+  cover_image_url: string | null;
+  author: string | null;
+  tags: string[];
+  meta_title: string | null;
+  meta_description: string | null;
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Page = PageRow;
+export type BlogPost = BlogPostRow;

@@ -1,4 +1,4 @@
-import { getActiveHeroSlides, getActiveProducts, getActiveSocialLinks, getActiveServices, getSiteSettings } from "@/lib/data";
+import { getActiveHeroSlides, getActiveProducts, getActiveSocialLinks, getActiveServices, getSiteSettings, getNavPages } from "@/lib/data";
 import { whatsappDigits } from "@/lib/utils";
 import { Header } from "@/components/sections/Header";
 import { HeroSlider } from "@/components/sections/HeroSlider";
@@ -14,18 +14,19 @@ import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [settings, services, products, heroSlides, socialLinks] = await Promise.all([
+  const [settings, services, products, heroSlides, socialLinks, navPages] = await Promise.all([
     getSiteSettings(),
     getActiveServices(),
     getActiveProducts(),
     getActiveHeroSlides(),
     getActiveSocialLinks(),
+    getNavPages(),
   ]);
   const whatsapp = whatsappDigits(settings.whatsapp);
 
   return (
     <>
-      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} />
+      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={navPages} />
       <main>
         <HeroSlider s={settings} slides={heroSlides} />
         <Services services={services} />
@@ -33,7 +34,7 @@ export default async function HomePage() {
         <About s={settings} />
         <Contact whatsapp={whatsapp} email={settings.email} phone={settings.phone} address={settings.address} />
       </main>
-      <Footer s={settings} services={services} socialLinks={socialLinks} />
+      <Footer s={settings} services={services} socialLinks={socialLinks} footerPages={navPages} />
       {whatsapp && <WhatsAppFloat number={whatsapp} />}
     </>
   );

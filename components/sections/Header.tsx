@@ -3,19 +3,30 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "./Logo";
+import type { Page } from "@/types/database";
 
-const LINKS = [
+// Fixed homepage anchor links always shown
+const HOME_LINKS = [
   { href: "#services", label: "Services" },
   { href: "#products", label: "Products" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 
-export function Header({ companyName, logoUrl }: { companyName: string; logoUrl?: string | null }) {
+export function Header({
+  companyName,
+  logoUrl,
+  navPages = [],
+}: {
+  companyName: string;
+  logoUrl?: string | null;
+  navPages?: Pick<Page, "id" | "title" | "slug" | "header_order">[];
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -28,10 +39,16 @@ export function Header({ companyName, logoUrl }: { companyName: string; logoUrl?
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
+
+  // Merge home anchors + DB custom pages sorted by header_order
+  const sortedPages = [...navPages].sort((a, b) => a.header_order - b.header_order);
+  const allLinks = [
+    ...HOME_LINKS,
+    ...sortedPages.map((p) => ({ href: `/${p.slug}`, label: p.title })),
+    { href: "/blog", label: "Blog" },
+  ];
 
   return (
     <header
@@ -43,19 +60,29 @@ export function Header({ companyName, logoUrl }: { companyName: string; logoUrl?
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#top" aria-label={`${companyName} — home`} onClick={() => setOpen(false)}>
+        <Link href="/" aria-label={`${companyName} — home`} onClick={() => setOpen(false)}>
           <Logo name={companyName} logoUrl={logoUrl} />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
-            >
-              {l.label}
-            </a>
+          {allLinks.map((l) => (
+            l.href.startsWith("#") ? (
+              <a
+                key={l.href}
+                href={l.href}
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+              >
+                {l.label}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+              >
+                {l.label}
+              </Link>
+            )
           ))}
         </nav>
 
@@ -89,20 +116,29 @@ export function Header({ companyName, logoUrl }: { companyName: string; logoUrl?
             className="overflow-hidden md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 pb-5 pt-2">
-              {LINKS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-border/50"
-                >
-                  {l.label}
-                </a>
+              {allLinks.map((l) => (
+                l.href.startsWith("#") ? (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-border/50"
+                  >
+                    {l.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-border/50"
+                  >
+                    {l.label}
+                  </Link>
+                )
               ))}
               <Button asChild className="mt-2">
-                <a href="#contact" onClick={() => setOpen(false)}>
-                  Get in Touch
-                </a>
+                <a href="#contact" onClick={() => setOpen(false)}>Get in Touch</a>
               </Button>
             </div>
           </motion.nav>

@@ -3,7 +3,7 @@ import {
   ExternalLink, Github, Instagram, Linkedin, Mail, MapPin,
   MessageCircle, Phone, Twitter, Youtube,
 } from "lucide-react";
-import type { Service, SiteSettings, SocialLink } from "@/types/database";
+import type { Page, Service, SiteSettings, SocialLink } from "@/types/database";
 import { Logo } from "./Logo";
 
 const QUICK = [
@@ -45,13 +45,16 @@ export function Footer({
   s,
   services,
   socialLinks = [],
+  footerPages = [],
 }: {
   s: SiteSettings;
   services: Service[];
   socialLinks?: SocialLink[];
+  footerPages?: Pick<Page, "id" | "title" | "slug" | "footer_order">[];
 }) {
   const name = s.company_name ?? "";
   const year = new Date().getFullYear();
+  const sortedFooterPages = [...footerPages].sort((a, b) => a.footer_order - b.footer_order);
 
   return (
     <footer className="border-t border-border bg-surface/50">
@@ -91,6 +94,14 @@ export function Footer({
               {QUICK.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="transition-colors hover:text-foreground">{l.label}</a>
+                </li>
+              ))}
+              <li>
+                <Link href="/blog" className="transition-colors hover:text-foreground">Blog</Link>
+              </li>
+              {sortedFooterPages.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/${p.slug}`} className="transition-colors hover:text-foreground">{p.title}</Link>
                 </li>
               ))}
             </ul>
