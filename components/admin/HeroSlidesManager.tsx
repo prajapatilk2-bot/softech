@@ -1,13 +1,13 @@
 "use client";
 
-import { useOptimistic, useRef, useState, useTransition } from "react";
-import { ChevronDown, ChevronUp, GripVertical, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronUp, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import type { HeroSlide } from "@/types/database";
 import { revalidatePublic } from "@/app/actions/admin";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { FormField } from "./FormField";
 import { ConfirmDelete } from "./ConfirmDelete";

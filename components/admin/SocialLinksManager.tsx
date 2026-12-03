@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { FormField } from "./FormField";
-import { ConfirmDelete } from "./ConfirmDelete";
 
 type LinkForm = { label: string; url: string };
 const EMPTY: LinkForm = { label: "", url: "" };

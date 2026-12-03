@@ -64,7 +64,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings | null }) {
       <Card>
         <CardHeader>
           <CardTitle>About</CardTitle>
-          <CardDescription>The "About Us" section on the homepage.</CardDescription>
+          <CardDescription>The &quot;About Us&quot; section on the homepage.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <FormField label="Heading" htmlFor="about_heading">
