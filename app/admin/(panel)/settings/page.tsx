@@ -9,7 +9,7 @@ export default async function SettingsPage() {
   const { data } = await supabase.from("site_settings").select("*").order("created_at").limit(1).maybeSingle();
   return (
     <>
-      <PageTitle title="Settings" description="Company information, branding, hero and contact details." />
+      <PageTitle title="Settings" description="Company name, logo, favicon, about section and contact details. Hero slides → Hero Slides. Social icons → Social Links." />
       <SettingsForm initial={data} />
     </>
   );

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import {
-  ExternalLink, Github, Globe, Instagram, Linkedin, Mail, MapPin,
+  ExternalLink, Github, Instagram, Linkedin, Mail, MapPin,
   MessageCircle, Phone, Twitter, Youtube,
 } from "lucide-react";
 import type { Service, SiteSettings, SocialLink } from "@/types/database";
-import { safeUrl } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 const QUICK = [
@@ -52,19 +51,6 @@ export function Footer({
   socialLinks?: SocialLink[];
 }) {
   const name = s.company_name ?? "";
-
-  // Merge DB social links + legacy site_settings social columns
-  const legacySocials = [
-    { url: safeUrl(s.linkedin_url), label: "LinkedIn" },
-    { url: safeUrl(s.twitter_url), label: "Twitter" },
-    { url: safeUrl(s.github_url), label: "GitHub" },
-    { url: safeUrl(s.instagram_url), label: "Instagram" },
-  ].filter((x): x is { url: string; label: string } => !!x.url);
-
-  // Prefer DB social links if any are defined
-  const displaySocials: Array<{ url: string; label: string }> =
-    socialLinks.length > 0 ? socialLinks : legacySocials;
-
   const year = new Date().getFullYear();
 
   return (
@@ -75,9 +61,9 @@ export function Footer({
             <Logo name={name} logoUrl={s.logo_url} />
             {s.tagline && <p className="mt-4 text-sm leading-relaxed text-muted">{s.tagline}</p>}
 
-            {!!displaySocials.length && (
+            {!!socialLinks.length && (
               <div className="mt-5 flex flex-wrap gap-2">
-                {displaySocials.map(({ url, label }) => {
+                {socialLinks.map(({ url, label }) => {
                   const Icon = detectIcon(url, label);
                   const href = buildHref(url);
                   const target = buildTarget(url);
