@@ -3,6 +3,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { FaqManager } from "@/components/admin/FaqManager";
 import type { Faq } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "FAQ" };
 
 export default async function FaqPage() {

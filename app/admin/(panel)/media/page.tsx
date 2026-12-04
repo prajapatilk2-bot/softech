@@ -1,6 +1,7 @@
 import { PageTitle } from "@/components/admin/PageTitle";
 import { MediaManager } from "@/components/admin/MediaManager";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Media" };
 
 export default function MediaPage() {

@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { ServicesManager } from "@/components/admin/ServicesManager";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Services" };
 
 export default async function ServicesPage() {

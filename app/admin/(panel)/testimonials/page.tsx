@@ -3,6 +3,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { TestimonialsManager } from "@/components/admin/TestimonialsManager";
 import type { Testimonial } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Testimonials" };
 
 export default async function TestimonialsPage() {

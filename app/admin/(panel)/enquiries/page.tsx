@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { EnquiriesManager, PAGE_SIZE } from "@/components/admin/EnquiriesManager";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Enquiries" };
 
 export default async function EnquiriesPage() {

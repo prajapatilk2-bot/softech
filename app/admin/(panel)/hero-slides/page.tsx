@@ -3,6 +3,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { HeroSlidesManager } from "@/components/admin/HeroSlidesManager";
 import type { HeroSlide } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Hero Slides" };
 
 export default async function HeroSlidesPage() {

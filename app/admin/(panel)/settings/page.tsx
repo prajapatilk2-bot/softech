@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Settings" };
 
 export default async function SettingsPage() {

@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { Button } from "@/components/ui/button";
 import type { BlogPost } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Blog" };
 
 export default async function BlogAdminPage() {

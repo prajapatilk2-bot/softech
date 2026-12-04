@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { TrackingForm } from "@/components/admin/TrackingForm";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Tracking" };
 
 export default async function TrackingPage() {

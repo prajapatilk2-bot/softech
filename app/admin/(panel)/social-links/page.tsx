@@ -3,6 +3,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { SocialLinksManager } from "@/components/admin/SocialLinksManager";
 import type { SocialLink } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Social Links" };
 
 export default async function SocialLinksPage() {

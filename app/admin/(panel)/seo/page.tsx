@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { SeoForm } from "@/components/admin/SeoForm";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "SEO" };
 
 export default async function SeoPage() {

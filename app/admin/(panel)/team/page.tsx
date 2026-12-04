@@ -3,6 +3,7 @@ import { PageTitle } from "@/components/admin/PageTitle";
 import { TeamManager } from "@/components/admin/TeamManager";
 import type { TeamMember } from "@/types/database";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Team" };
 
 export default async function TeamPage() {
