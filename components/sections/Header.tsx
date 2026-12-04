@@ -21,12 +21,17 @@ const HOME_LINKS = [
 export function Header({
   companyName,
   logoUrl,
+  logoHeight,
+  headerHeight,
   navPages = [],
 }: {
   companyName: string;
   logoUrl?: string | null;
+  logoHeight?: number;
+  headerHeight?: number;
   navPages?: Pick<Page, "id" | "title" | "slug" | "header_order">[];
 }) {
+  const hh = headerHeight ?? 64;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -52,6 +57,7 @@ export function Header({
 
   return (
     <header
+      style={{ height: `${hh}px` }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
@@ -59,9 +65,9 @@ export function Header({
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label={`${companyName} — home`} onClick={() => setOpen(false)}>
-          <Logo name={companyName} logoUrl={logoUrl} />
+          <Logo name={companyName} logoUrl={logoUrl} logoHeight={logoHeight} />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">

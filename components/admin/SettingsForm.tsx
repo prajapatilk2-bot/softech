@@ -7,12 +7,14 @@ import { nullify, useSaveSettings } from "@/hooks/useSaveSettings";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormField } from "./FormField";
 import { ImageUpload } from "./ImageUpload";
 
 // Hero fields → managed in Admin → Hero Slides
 const KEYS = [
   "company_name", "tagline", "logo_url", "favicon_url",
+  "header_height", "logo_height",
   "about_heading", "about_description",
   "stat_1_value", "stat_1_label",
   "stat_2_value", "stat_2_label",
@@ -61,6 +63,61 @@ export function SettingsForm({ initial }: { initial: SiteSettings | null }) {
           </FormField>
           <FormField label="Favicon" hint="Square PNG or ICO, 32×32 or larger.">
             <ImageUpload label="favicon" value={v.favicon_url} onChange={setVal("favicon_url")} aspect="aspect-[3/1]" contain />
+          </FormField>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Header appearance</CardTitle>
+          <CardDescription>
+            Adjust the height of the navigation bar and the size of your logo on the site.
+            Changes take effect immediately after saving.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-5 sm:grid-cols-2">
+          <FormField
+            label="Header bar height"
+            htmlFor="header_height"
+            hint="Taller header = larger logo area. Default: Normal (64px)."
+          >
+            <Select
+              value={v.header_height || "64"}
+              onValueChange={(val) => setV((s) => ({ ...s, header_height: val }))}
+            >
+              <SelectTrigger id="header_height" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="52">Compact (52px)</SelectItem>
+                <SelectItem value="64">Normal (64px) — default</SelectItem>
+                <SelectItem value="80">Large (80px)</SelectItem>
+                <SelectItem value="96">Extra large (96px)</SelectItem>
+              </SelectContent>
+            </Select>
+          </FormField>
+
+          <FormField
+            label="Logo height"
+            htmlFor="logo_height"
+            hint="Height of your logo image. Default: Normal (32px)."
+          >
+            <Select
+              value={v.logo_height || "32"}
+              onValueChange={(val) => setV((s) => ({ ...s, logo_height: val }))}
+            >
+              <SelectTrigger id="logo_height" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="24">Small (24px)</SelectItem>
+                <SelectItem value="32">Normal (32px) — default</SelectItem>
+                <SelectItem value="40">Medium (40px)</SelectItem>
+                <SelectItem value="48">Large (48px)</SelectItem>
+                <SelectItem value="56">Extra large (56px)</SelectItem>
+                <SelectItem value="64">Max (64px)</SelectItem>
+              </SelectContent>
+            </Select>
           </FormField>
         </CardContent>
       </Card>

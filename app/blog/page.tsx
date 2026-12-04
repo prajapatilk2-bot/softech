@@ -28,11 +28,13 @@ export default async function BlogListPage() {
   const postsRaw = postsResult.data as BlogPost[] | null;
   const headerPages = navPages.filter((p) => p.show_in_header);
   const footerPages = navPages.filter((p) => p.show_in_footer);
+  const headerHeight = parseInt(settings.header_height ?? "64", 10) || 64;
+  const logoHeight = parseInt(settings.logo_height ?? "32", 10) || 32;
 
   return (
     <>
-      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} />
-      <main className="min-h-screen bg-background text-foreground pt-20">
+      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} headerHeight={headerHeight} logoHeight={logoHeight} />
+      <main className="min-h-screen bg-background text-foreground" style={{ paddingTop: `${headerHeight + 32}px` }}>
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h1 className="mb-2 text-4xl font-bold tracking-tight">Blog</h1>
           <p className="mb-12 text-muted">Insights, updates and stories from our team.</p>

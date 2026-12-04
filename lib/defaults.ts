@@ -41,6 +41,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   stat_3_label: "Satisfaction",
   stat_4_value: "24/7",
   stat_4_label: "Support",
+  header_height: "64",
+  logo_height: "32",
   created_at: null,
   updated_at: null,
 };

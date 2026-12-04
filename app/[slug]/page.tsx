@@ -48,11 +48,13 @@ export default async function PublicPage({ params }: { params: Promise<{ slug: s
 
   const headerPages = navPages.filter((p) => p.show_in_header);
   const footerPages = navPages.filter((p) => p.show_in_footer);
+  const headerHeight = parseInt(settings.header_height ?? "64", 10) || 64;
+  const logoHeight = parseInt(settings.logo_height ?? "32", 10) || 32;
 
   return (
     <>
-      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} />
-      <main className="min-h-screen bg-background text-foreground pt-16">
+      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} headerHeight={headerHeight} logoHeight={logoHeight} />
+      <main className="min-h-screen bg-background text-foreground" style={{ paddingTop: `${headerHeight}px` }}>
         {/* Cover image */}
         {page.cover_image_url && (
           <div className="relative h-64 w-full overflow-hidden sm:h-80 lg:h-96">

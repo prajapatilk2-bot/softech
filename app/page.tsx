@@ -31,10 +31,12 @@ export default async function HomePage() {
   const whatsapp = whatsappDigits(settings.whatsapp);
   const headerPages = navPages.filter((p) => p.show_in_header);
   const footerPages = navPages.filter((p) => p.show_in_footer);
+  const headerHeight = parseInt(settings.header_height ?? "64", 10) || 64;
+  const logoHeight = parseInt(settings.logo_height ?? "32", 10) || 32;
 
   return (
     <>
-      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} />
+      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} headerHeight={headerHeight} logoHeight={logoHeight} />
       <main>
         <HeroSlider s={settings} slides={heroSlides} />
         <Services services={services} />

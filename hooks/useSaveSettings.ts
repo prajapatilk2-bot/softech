@@ -27,12 +27,15 @@ const CORE_KEYS: (keyof SiteSettings)[] = [
   "cookie_consent_enabled",
 ];
 
-/** Keys added by migration 005 — saved separately so a missing column never blocks the core save. */
+/** Keys added by migrations 005-007 — saved separately so a missing column never blocks the core save. */
 const EXTENDED_KEYS: (keyof SiteSettings)[] = [
+  // Migration 005
   "stat_1_value", "stat_1_label",
   "stat_2_value", "stat_2_label",
   "stat_3_value", "stat_3_label",
   "stat_4_value", "stat_4_label",
+  // Migration 007
+  "header_height", "logo_height",
 ];
 
 function pick<T extends object>(obj: T, keys: (keyof T)[]): Partial<T> {

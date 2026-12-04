@@ -43,6 +43,8 @@ export type SiteSettingsRow = {
   stat_3_label: string | null;
   stat_4_value: string | null;
   stat_4_label: string | null;
+  header_height: string | null;
+  logo_height: string | null;
   created_at: string | null;
   updated_at: string | null;
 };
