@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Eye, EyeOff, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import type { HeroSlide } from "@/types/database";
@@ -116,6 +116,7 @@ export function HeroSlidesManager({ initial }: { initial: HeroSlide[] }) {
   const [adding, setAdding] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [toDelete, setToDelete] = useState<HeroSlide | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -154,6 +155,16 @@ export function HeroSlidesManager({ initial }: { initial: HeroSlide[] }) {
     setSlides((s) => s.filter((sl) => sl.id !== toDelete.id));
     setToDelete(null);
     toast.success("Slide deleted");
+    await revalidatePublic();
+  }
+
+  async function toggleActive(id: string, current: boolean) {
+    setTogglingId(id);
+    const { data: row, error } = await supabase.from("hero_slides").update({ active: !current } as any).eq("id", id).select().single();
+    setTogglingId(null);
+    if (error || !row) return void toast.error(error?.message ?? "Could not update slide");
+    setSlides((s) => s.map((sl) => (sl.id === id ? (row as HeroSlide) : sl)));
+    toast.success(!current ? "Slide activated" : "Slide hidden");
     await revalidatePublic();
   }
 
@@ -211,12 +222,28 @@ export function HeroSlidesManager({ initial }: { initial: HeroSlide[] }) {
               )}
 
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{sl.heading || <span className="text-muted italic">No heading</span>}</p>
+                <div className="flex items-center gap-2">
+                  <p className="truncate font-medium">{sl.heading || <span className="text-muted italic">No heading</span>}</p>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${sl.active ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-border text-muted"}`}>
+                    {sl.active ? "Active" : "Hidden"}
+                  </span>
+                </div>
                 {sl.subheading && <p className="mt-0.5 truncate text-xs text-muted">{sl.subheading}</p>}
                 <p className="mt-1 text-[11px] text-muted/60">Slide {i + 1}</p>
               </div>
 
               <div className="flex shrink-0 gap-1">
+                <Button
+                  size="icon" variant="ghost" className="size-9"
+                  onClick={() => toggleActive(sl.id, sl.active)}
+                  disabled={togglingId === sl.id}
+                  aria-label={sl.active ? "Hide slide" : "Show slide"}
+                  title={sl.active ? "Hide from site" : "Show on site"}
+                >
+                  {togglingId === sl.id
+                    ? <Loader2 className="size-4 animate-spin" />
+                    : sl.active ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </Button>
                 <Button size="icon" variant="ghost" className="size-9" onClick={() => setEditId(sl.id)} aria-label="Edit">
                   <Pencil className="size-4" />
                 </Button>

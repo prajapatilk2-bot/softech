@@ -11,7 +11,6 @@ import { FormField } from "./FormField";
 import { ImageUpload } from "./ImageUpload";
 
 // Hero fields → managed in Admin → Hero Slides
-// Social link fields → managed in Admin → Social Links
 const KEYS = [
   "company_name", "tagline", "logo_url", "favicon_url",
   "about_heading", "about_description",
@@ -20,6 +19,7 @@ const KEYS = [
   "stat_3_value", "stat_3_label",
   "stat_4_value", "stat_4_label",
   "phone", "email", "whatsapp", "address",
+  "linkedin_url", "twitter_url", "github_url", "instagram_url",
 ] as const;
 type Key = (typeof KEYS)[number];
 type Values = Record<Key, string>;
@@ -116,6 +116,30 @@ export function SettingsForm({ initial }: { initial: SiteSettings | null }) {
           </FormField>
           <FormField label="Address" htmlFor="address">
             <Input id="address" value={v.address} onChange={set("address")} />
+          </FormField>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Social profiles</CardTitle>
+          <CardDescription>
+            Used in Google&apos;s structured data (JSON-LD) so search engines link your brand to official accounts.
+            Manage the footer icon buttons in <strong>Admin → Social Links</strong>.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-5 sm:grid-cols-2">
+          <FormField label="LinkedIn URL" htmlFor="linkedin_url" hint="https://linkedin.com/company/…">
+            <Input id="linkedin_url" type="url" value={v.linkedin_url} onChange={set("linkedin_url")} placeholder="https://linkedin.com/company/yourco" />
+          </FormField>
+          <FormField label="Twitter / X URL" htmlFor="twitter_url" hint="https://twitter.com/… or https://x.com/…">
+            <Input id="twitter_url" type="url" value={v.twitter_url} onChange={set("twitter_url")} placeholder="https://twitter.com/yourhandle" />
+          </FormField>
+          <FormField label="GitHub URL" htmlFor="github_url">
+            <Input id="github_url" type="url" value={v.github_url} onChange={set("github_url")} placeholder="https://github.com/yourorg" />
+          </FormField>
+          <FormField label="Instagram URL" htmlFor="instagram_url">
+            <Input id="instagram_url" type="url" value={v.instagram_url} onChange={set("instagram_url")} placeholder="https://instagram.com/yourhandle" />
           </FormField>
         </CardContent>
       </Card>

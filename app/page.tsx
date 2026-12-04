@@ -29,10 +29,12 @@ export default async function HomePage() {
     getActiveFaqs(),
   ]);
   const whatsapp = whatsappDigits(settings.whatsapp);
+  const headerPages = navPages.filter((p) => p.show_in_header);
+  const footerPages = navPages.filter((p) => p.show_in_footer);
 
   return (
     <>
-      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={navPages} />
+      <Header companyName={settings.company_name ?? ""} logoUrl={settings.logo_url} navPages={headerPages} />
       <main>
         <HeroSlider s={settings} slides={heroSlides} />
         <Services services={services} />
@@ -43,7 +45,7 @@ export default async function HomePage() {
         <FaqSection faqs={faqs} />
         <Contact whatsapp={whatsapp} email={settings.email} phone={settings.phone} address={settings.address} />
       </main>
-      <Footer s={settings} services={services} socialLinks={socialLinks} footerPages={navPages} />
+      <Footer s={settings} services={services} socialLinks={socialLinks} footerPages={footerPages} />
       {whatsapp && <WhatsAppFloat number={whatsapp} />}
     </>
   );
