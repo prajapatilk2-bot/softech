@@ -12,9 +12,9 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 
-// ISR: the page is statically rendered and refreshed at most every 60s
-// (the admin panel also calls revalidatePath after each save).
-export const revalidate = 60;
+// ISR: statically rendered, cached for 5 minutes.
+// Admin saves call revalidatePath() for immediate refresh.
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [settings, services, products, heroSlides, socialLinks, navPages, testimonials, teamMembers, faqs] = await Promise.all([

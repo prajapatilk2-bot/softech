@@ -6,13 +6,24 @@ export const isSupabaseConfigured = Boolean(
 );
 
 /**
- * Cookie-less anon client for PUBLIC reads. Because it never touches cookies(),
- * pages that use it stay statically renderable and can use ISR (revalidate).
+ * Singleton cookie-less anon client for PUBLIC reads.
+ * Reusing one client avoids creating N separate HTTP connections per ISR render.
+ * Because it never touches cookies(), pages stay statically renderable with ISR.
  */
+let _publicClient: ReturnType<typeof createSupabaseClient<Database>> | null = null;
+
 export function createPublicClient() {
-  return createSupabaseClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+  if (!_publicClient) {
+    _publicClient = createSupabaseClient<Database>(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: {
+          headers: { "x-connection-pooling": "true" },
+        },
+      },
+    );
+  }
+  return _publicClient;
 }
